@@ -1,7 +1,12 @@
-java-support-lite.svg and java-support-lite_dark.svg are modified versions of
-java.svg from the JetBrains IntelliJ Platform Community repository
-(https://github.com/JetBrains/intellij-community), platform/icons/src/fileTypes,
-Copyright 2000-2023 JetBrains s.r.o. and contributors, licensed under the Apache
-License 2.0 in LICENSE-APACHE-2.0.txt. Lithe changed the filled cup to an
-outline and added a lightning bolt. These icons are only used by the Lithe Store
-listing and are not part of the plugin package.
+java-support-lite.svg is the icon shown in the Lithe Store listing and is not
+part of the plugin package.
+
+The cup and steam are the Java logo from Devicon (https://github.com/devicons/devicon,
+icons/java/java-original.svg at revision 32fe1d3b3f36ad11f90ab94f7db59738139c2bf6),
+Copyright (c) 2015 konpa, licensed under the MIT License in
+LICENSE-devicon-MIT.txt. Lithe scaled it down and added the red "LITE" badge at
+the bottom right, which is original Lithe artwork. The file uses fills only
+because the host tints stroked outlines black.
+
+Java is a trademark of Oracle and/or its affiliates. The Java logo is used only
+to identify Java support; Lithe is not affiliated with Oracle.

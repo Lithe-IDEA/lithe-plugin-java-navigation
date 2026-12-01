@@ -473,8 +473,12 @@ func (s *Service) invoke(params json.RawMessage, call *lithe.Context) (any, erro
 			}
 		}
 	}
-	if locations == nil {
-		locations = []json.RawMessage{}
+	// Core accepts a reveal only with 1 to 100 locations; no target means no reveal.
+	if len(locations) == 0 {
+		return map[string]any{}, nil
+	}
+	if len(locations) > maxRevealLocations {
+		locations = locations[:maxRevealLocations]
 	}
 	return map[string]any{
 		"reveal": map[string]any{
@@ -482,6 +486,9 @@ func (s *Service) invoke(params json.RawMessage, call *lithe.Context) (any, erro
 		},
 	}, nil
 }
+
+// maxRevealLocations is the most locations Core accepts in one editor-action reveal.
+const maxRevealLocations = 100
 
 func lsRequest(host *lithe.Host, ref lithe.WorkspaceContext, method string, params any, timeoutMs int) (json.RawMessage, error) {
 	raw, err := host.Request(methodLanguageServerReq, map[string]any{

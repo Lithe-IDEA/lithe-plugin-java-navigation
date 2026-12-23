@@ -8,7 +8,8 @@
   "requires": {
     "backend": 0,
     "languageServers": 0,
-    "languages": 0
+    "languages": 0,
+    "toolDefinitions": 1
   },
   "vendor": {
     "id": "io.github.lithe-idea",
@@ -56,6 +57,270 @@
         "textDocument/implementation",
         "javaNavigation/superDeclarations",
         "javaNavigation/markers"
+      ]
+    }
+  ],
+  "toolDefinitions": [
+    {
+      "id": "java",
+      "displayName": "JDK",
+      "icon": {
+        "host": "plugin"
+      },
+      "category": "runtime",
+      "audience": "user",
+      "executableLayouts": [
+        {
+          "path": "bin/java",
+          "platforms": [
+            "macos",
+            "linux"
+          ]
+        },
+        {
+          "path": "bin/java.exe",
+          "platforms": [
+            "windows"
+          ]
+        }
+      ],
+      "executables": [
+        {
+          "id": "pinned",
+          "kind": "setting",
+          "settingID": "executable",
+          "layer": "project"
+        },
+        {
+          "id": "project-request",
+          "kind": "toolchain",
+          "scope": "project"
+        },
+        {
+          "id": "default",
+          "kind": "setting",
+          "settingID": "executable",
+          "layer": "global"
+        },
+        {
+          "id": "global-request",
+          "kind": "toolchain",
+          "scope": "global"
+        },
+        {
+          "id": "home",
+          "kind": "environment",
+          "variable": "JAVA_HOME",
+          "path": "bin/java",
+          "platforms": [
+            "macos",
+            "linux"
+          ]
+        },
+        {
+          "id": "home-windows",
+          "kind": "environment",
+          "variable": "JAVA_HOME",
+          "path": "bin/java.exe",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "id": "shell",
+          "kind": "command",
+          "command": "java"
+        },
+        {
+          "id": "detected",
+          "kind": "toolchain",
+          "scope": "installed"
+        }
+      ],
+      "version": {
+        "arguments": [
+          "-version"
+        ],
+        "pattern": "version \\\"(?:1\\.)?(\\d+(?:\\.\\d+)*)"
+      },
+      "homeLayouts": [
+        {
+          "match": "*.jdk",
+          "home": "Contents/Home",
+          "platforms": [
+            "macos"
+          ]
+        },
+        {
+          "match": "*",
+          "home": "."
+        }
+      ],
+      "discovery": [
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "/Library/Java/JavaVirtualMachines"
+          },
+          "pattern": "*.jdk",
+          "platforms": [
+            "macos"
+          ]
+        },
+        {
+          "root": {
+            "kind": "home"
+          },
+          "pattern": "Library/Java/JavaVirtualMachines/*.jdk",
+          "platforms": [
+            "macos"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "C:\\Program Files\\Java"
+          },
+          "pattern": "*",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "C:\\Program Files\\Eclipse Adoptium"
+          },
+          "pattern": "*",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "C:\\Program Files\\Microsoft"
+          },
+          "pattern": "jdk-*",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "C:\\Program Files\\Zulu"
+          },
+          "pattern": "*",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "C:\\Program Files\\Amazon Corretto"
+          },
+          "pattern": "*",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "C:\\Program Files\\BellSoft"
+          },
+          "pattern": "*",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "/usr/lib/jvm"
+          },
+          "pattern": "*",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "root": {
+            "kind": "home"
+          },
+          "pattern": ".jdks/*",
+          "platforms": [
+            "windows",
+            "linux"
+          ]
+        },
+        {
+          "root": {
+            "kind": "home"
+          },
+          "pattern": ".sdkman/candidates/java/*",
+          "platforms": [
+            "macos",
+            "linux"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "/opt/homebrew/opt"
+          },
+          "pattern": "openjdk*/libexec/openjdk.jdk",
+          "platforms": [
+            "macos"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "/usr/local/opt"
+          },
+          "pattern": "openjdk*/libexec/openjdk.jdk",
+          "platforms": [
+            "macos"
+          ]
+        },
+        {
+          "root": {
+            "kind": "absolute",
+            "path": "/home/linuxbrew/.linuxbrew/opt"
+          },
+          "pattern": "openjdk*/libexec",
+          "platforms": [
+            "linux"
+          ]
+        }
+      ],
+      "homeVariable": "JAVA_HOME",
+      "commands": [
+        "java"
+      ],
+      "wrappers": [],
+      "exports": [
+        {
+          "name": "JAVA_HOME",
+          "value": "${home}"
+        },
+        {
+          "name": "LITHE_JAVA_PATH",
+          "value": "${executable}"
+        }
+      ],
+      "pathPrepend": [
+        "${home}/bin"
+      ],
+      "launch": [
+        "${executable}",
+        "${runtimeArguments}",
+        "-jar",
+        "${entry}",
+        "${arguments}"
       ]
     }
   ],

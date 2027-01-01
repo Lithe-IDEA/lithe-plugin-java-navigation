@@ -158,7 +158,7 @@ JSF 依赖没下载过，这轮 OpenCms 基准早于 Gradle 缓存支持）、�
 ```sh
 go test ./...                     # 单元测试和端到端协议测试
 go test -race ./...
-node scripts/package.mjs          # 交叉编译四个平台并打包到 dist/
+node scripts/package.mjs          # 一次交叉编译六个目标并打包到 dist/
 go run ./cmd/nav-bench -h         # 在真实项目上测命中率、延迟和内存（见文件开头的说明）
 ```
 
@@ -166,7 +166,7 @@ go run ./cmd/nav-bench -h         # 在真实项目上测命中率、延迟和�
 改了 `internal/deps/stub.go` 的输出时，运行 `go test ./internal/deps -run Golden -update` 更新
 `testdata/stubs`，并把 `StubFormat` 加一，让旧版本解压的副本不再被复用。
 
-`dist/` 里每个平台一个 zip（`darwin-arm64`、`darwin-x64`、`windows-x64`、`windows-arm64`），包内只有
+`dist/` 里每个平台一个 zip（`darwin-arm64`、`darwin-x64`、`windows-x64`、`windows-arm64`、`linux-x64`、`linux-arm64`），包内只有
 `plugin.json`、`bin/java-navigation`（Windows 是 `bin/java-navigation.exe`，对应平台包的 `plugin.json` 为语言服务器与 `--backend` 后端均写这个路径）、
 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `licenses/` 下的第三方许可证。
 

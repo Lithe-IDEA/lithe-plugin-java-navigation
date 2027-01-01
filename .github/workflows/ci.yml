@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    # Linux runs the full suite and packaging; Windows runs the tests once,
+    # Linux runs the full suite. Windows runs the tests once,
     # for its paths, file URIs and the read-only extracted JDK copies.
     strategy:
       fail-fast: false
@@ -31,16 +31,9 @@ jobs:
       - name: Test
         run: go test -timeout=120s -race -count=1 ./...
 
+  # CGO is disabled. One Go toolchain builds all six release archives.
   package:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            arch: x64
-          - os: ubuntu-24.04-arm
-            arch: arm64
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -54,8 +47,13 @@ jobs:
         run: node scripts/package.mjs
       - name: Verify Linux release archives
         run: node --test --test-timeout=60000 scripts/package/*.test.mjs
-      - name: Start the packaged Linux language server
-        run: node scripts/package/smoke-linux.mjs dist/*-linux-${{ matrix.arch }}.zip
+      - name: Start the packaged ARM64 language server
+        run: node scripts/package/smoke-linux.mjs dist/*-linux-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64
+          path: dist/*-linux-x64.zip
+          if-no-files-found: error
       - name: Validate against Lithe Store rules
         run: |
           git clone --depth 1 https://github.com/Lithe-IDEA/Lithe-store "$RUNNER_TEMP/store"
@@ -72,3 +70,19 @@ jobs:
             }
             process.exit(failed ? 1 : 0);
           "
+
+  smoke-x64:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-x64
+          path: dist
+      - name: Start the cross-compiled x64 language server
+        run: node scripts/package/smoke-linux.mjs dist/*-linux-x64.zip
